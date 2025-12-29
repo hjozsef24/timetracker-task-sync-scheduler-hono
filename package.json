@@ -1,0 +1,23 @@
+{
+	"name": "timetracker-task-sync-scheduler",
+	"version": "0.0.0",
+	"private": true,
+	"scripts": {
+		"deploy": "wrangler deploy",
+		"dev": "wrangler dev --test-scheduled",
+		"start": "wrangler dev --test-scheduled",
+		"cf-typegen": "wrangler types"
+	},
+	"devDependencies": {
+		"typescript": "^5.5.2",
+		"wrangler": "^4.19.1"
+	},
+	"dependencies": {
+		"@cloudflare/workers-types": "^4.20250610.0",
+		"@codeva-dev/trycatch": "^1.0.1",
+		"axios": "^1.9.0",
+		"better-sqlite3": "^11.10.0",
+		"drizzle-kit": "^0.31.1",
+		"drizzle-orm": "^0.44.2"
+	}
+}

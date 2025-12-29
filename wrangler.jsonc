@@ -1,0 +1,74 @@
+/**
+ * Example Wrangler configuration
+ * Copy to wrangler.json and replace the placeholder values.
+ * Docs: https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "example-timetracker-task-sync-scheduler",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-06-10",
+
+  "observability": {
+    "enabled": true
+  },
+
+  "triggers": {
+    "crons": ["* * * * *"]
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "example-d1-database",
+      "database_id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+      "migrations_dir": "drizzle"
+    }
+  ],
+
+  "vars": {
+    "_ENV": "local",
+    "ASANA_WORKSPACE_ID": "YOUR_ASANA_WORKSPACE_ID",
+    "ASANA_PAT": "YOUR_ASANA_PERSONAL_ACCESS_TOKEN"
+  },
+
+  "env": {
+    "staging": {
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "example-d1-database-staging",
+          "database_id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+          "migrations_dir": "drizzle"
+        }
+      ],
+      "route": {
+        "pattern": "api.example-cf.dev",
+        "custom_domain": true
+      },
+      "vars": {
+        "_ENV": "staging",
+        "ASANA_WORKSPACE_ID": "YOUR_ASANA_WORKSPACE_ID",
+        "ASANA_PAT": "YOUR_ASANA_PERSONAL_ACCESS_TOKEN"
+      }
+    },
+
+    "production": {
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "example-d1-database-production",
+          "database_id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+          "migrations_dir": "drizzle"
+        }
+      ],
+      "route": {
+        "pattern": "api.example.com",
+        "custom_domain": true
+      },
+      "vars": {
+        "_ENV": "production"
+      }
+    }
+  }
+}
